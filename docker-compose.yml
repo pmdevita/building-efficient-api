@@ -68,6 +68,18 @@ services:
     networks:
       - api_demo_app
 
+  django-shinobi:
+    build:
+      context: .
+      dockerfile: ./django_shinobi/Dockerfile
+    container_name: "api-demo-django-shinobi"
+    ports:
+      - "8004:8004"
+    depends_on:
+      - db
+    networks:
+      - api_demo_app
+
   locust:
     build:
         context: .

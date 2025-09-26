@@ -33,6 +33,19 @@ class ApiLoadTest(FastHttpUser):
         with task_lock:
             self.client.get("http://django-ninja:8001/ninja/without-schema/")
 
+    @tag("shinobi_with_schema")
+    @task(1)
+    def test_shinobi_with_schema(self):
+        with task_lock:
+            self.client.get("http://django-shinobi:8004/ninja/with-schema/")
+
+    @tag("shinobi_without_schema")
+    @task(1)
+    def test_shinobi_without_schema(self):
+        with task_lock:
+            self.client.get("http://django-shinobi:8004/ninja/without-schema/")
+
+
     @tag("fastapi_with_pydantic")
     @task(1)
     def test_fastapi_with_pydantic(self):
